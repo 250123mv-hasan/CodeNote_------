@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Note Advanced - Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+        <h1>Code Note Advanced</h1>
+
+        <p>Programming Learning & Code Management App</p>
+
+
+        <input 
+            type="text" 
+            id="name"
+            placeholder="Name"
+        >
+
+
+        <input 
+            type="date" 
+            id="birthday"
+        >
+
+
+        <button onclick="login()">
+            Login
+        </button>
+
+
+        <div class="register-link">
+            New user?
+            <a href="register.html">
+                Create Account
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+function login(){
+
+    let name = document.getElementById("name").value;
+    let birthday = document.getElementById("birthday").value;
+
+
+    if(name === "" || birthday === ""){
+        alert("Please enter your information");
+        return;
+    }
+
+
+    fetch("api/login.php",{
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/x-www-form-urlencoded"
+        },
+
+        body:
+        "name="+name+
+        "&birthday="+birthday
+
+    })
+
+    .then(res=>res.text())
+
+    .then(data=>{
+
+       if(data!="ERROR"){
+
+    localStorage.setItem("user_id", data);
+
+    location.href="index.html";
+
+}else{
+
+    alert("Login failed");
+
+}
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Note Details</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 id="appTitle">📘 Note Details</h1>
+
+    <div class="top-buttons">
+        <button onclick="goBack()">← Back</button>
+        <button id="darkBtn">🌙 Dark Mode</button>
+    </div>
+
+    <div id="noteDetails" class="important-box">
+
+        <p>Loading note...</p>
+
+    </div>
+
+</div>
+
+<script>
+
+const darkBtn = document.getElementById("darkBtn");
+const noteDetails = document.getElementById("noteDetails");
+
+darkBtn.addEventListener("click", () => {
+
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+        darkBtn.textContent = "☀️ Light Mode";
+    }else{
+        darkBtn.textContent = "🌙 Dark Mode";
+    }
+
+});
+
+function goBack(){
+
+    window.history.back();
+
+}
+
+function escapeHTML(text){
+
+    const div = document.createElement("div");
+    div.textContent = text || "";
+
+    return div.innerHTML;
+
+}
+
+async function loadNote(){
+
+    const params = new URLSearchParams(window.location.search);
+
+    const id = params.get("id");
+
+    if(!id){
+
+        noteDetails.innerHTML = `
+            <h2>❌ Note not found</h2>
+        `;
+
+        return;
+
+    }
+
+    const userId = localStorage.getItem("user_id");
+
+    if(!userId){
+
+        location.href = "login.html";
+        return;
+
+    }
+
+    try{
+
+        const response = await fetch(
+            "api/get_notes.php?user_id=" + userId
+        );
+
+        const notes = await response.json();
+
+        const note = notes.find(
+            n => Number(n.id) === Number(id)
+        );
+
+        if(!note){
+
+            noteDetails.innerHTML = `
+                <h2>❌ Note not found</h2>
+            `;
+
+            return;
+
+        }
+
+        document.title = note.title;
+
+        noteDetails.innerHTML = `
+
+            <div class="note-detail">
+
+                <h2>
+                    ${Number(note.pinned) === 1 ? "📌 " : "📘 "}
+                    ${escapeHTML(note.title)}
+                </h2>
+
+                <hr>
+
+                <h3>📚 Subject</h3>
+
+                <p>
+                    ${escapeHTML(note.category)}
+                </p>
+
+                <h3>📝 Content</h3>
+
+                <div class="note-content">
+                    ${escapeHTML(note.code)}
+                </div>
+
+                ${
+                    Number(note.pinned) === 1
+                    ? `
+                    <div class="important-status">
+                        📌 Important Note
+                    </div>
+                    `
+                    : ""
+                }
+
+            </div>
+
+        `;
+
+    }catch(error){
+
+        console.error(error);
+
+        noteDetails.innerHTML = `
+            <h2>❌ Failed to load note</h2>
+        `;
+
+    }
+
+}
+
+loadNote();
+
+</script>
+
+</body>
+</html>

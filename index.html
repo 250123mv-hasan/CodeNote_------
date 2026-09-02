@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Note Advanced</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1 id="appTitle">📘 Code Note Advanced</h1>
+
+<div class="top-buttons">
+<button id="langBtn">🌐 EN / JP</button>
+<button id="darkBtn">🌙 Dark Mode</button>
+<button id="logoutBtn" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</button>
+</div>
+
+<div class="stats">
+
+<div class="card" onclick="showImportantNotes()">
+<h3>📌 Important Notes</h3>
+<p id="importantCount">0</p>
+</div>
+
+<div class="card" onclick="showAllNotes()">
+<h3 id="totalNotesLabel">📈 Total Notes</h3>
+<p id="totalNotes">0</p>
+</div>
+
+<div class="card" onclick="showSubjects()">
+<h3>📚 Subject Count</h3>
+<p id="subjectCount">0</p>
+</div>
+
+</div>
+
+<div id="importantSection" class="important-box" style="display:none;">
+<h2>📌 Important Notes</h2>
+<div id="importantNotes">
+<p>No important notes yet.</p>
+</div>
+</div>
+
+<div id="allNotesSection" class="important-box" style="display:none;">
+<h2>📈 All Notes</h2>
+<div id="allNotesList"></div>
+</div>
+
+<div id="subjectSection" class="important-box" style="display:none;">
+<h2>📚 Subjects</h2>
+<div id="subjectList"></div>
+</div>
+
+<h2>📊 Learning Progress</h2>
+
+<div class="progress-box">
+<div id="progressBar"></div>
+</div>
+
+<h2 id="addNoteTitle">📝 Add New Note</h2>
+
+<input id="title" placeholder="Title">
+
+<select id="subject">
+<option>HTML/CSS</option>
+<option>JavaScript</option>
+<option>Python</option>
+<option>PHP</option>
+<option>Unity</option>
+</select>
+
+<textarea id="content" placeholder="Write your note here..."></textarea>
+
+<label>
+<input type="checkbox" id="important">
+📌 Important Note
+</label>
+
+<br><br>
+
+<button id="saveBtn" onclick="saveNote()">💾 Save Note</button>
+
+<hr>
+
+<h2>📚 All Notes</h2>
+
+<input id="search" placeholder="🔍 Search Notes..." onkeyup="loadNotes()">
+
+<div id="notes"></div>
+
+<div class="footer">
+💻 Code Note Advanced 2026
+<br>
+Programming Learning Notes App
+</div>
+
+</div>
+
+<script src="script.js"></script>
+
+
+</body>
+</html>

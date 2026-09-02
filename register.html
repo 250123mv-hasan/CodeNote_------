@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Note Advanced - Create Account</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+<div class="login-card">
+
+
+<h1>Code Note Advanced</h1>
+
+<p>Create your account</p>
+
+
+<input 
+type="text" 
+id="name"
+placeholder="Name">
+
+
+<input 
+type="date"
+id="birthday">
+
+
+
+<button onclick="register()">
+Create Account
+</button>
+
+
+
+<div class="register-link">
+
+Already have account?
+
+<a href="login.html">
+Login
+</a>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function register(){
+
+let name=document.getElementById("name").value;
+
+let birthday=document.getElementById("birthday").value;
+
+
+if(name=="" || birthday==""){
+
+alert("Please enter your information");
+return;
+
+}
+
+
+fetch("api/register.php",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/x-www-form-urlencoded"
+},
+
+body:
+"name="+name+
+"&birthday="+birthday
+
+
+})
+
+.then(res=>res.text())
+
+.then(data=>{
+
+
+if(data=="OK"){
+
+alert("Account created!");
+
+location.href="login.html";
+
+
+}else{
+
+alert("Register failed");
+
+}
+
+
+});
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
